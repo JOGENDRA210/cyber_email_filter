@@ -1,137 +1,115 @@
-# Cyber Email Filter
+# 🛡️ Cyber Email Filter
 
-An AI-powered cyber complaint email classification application built with **Python**, **ONNX Runtime**, and **Flask**. The application classifies cybercrime-related emails into predefined categories using a trained ONNX model and provides an easy-to-use interface for analysis.
+An AI-powered email triage and classification system designed to automate the segregation of cybercrime complaint emails received by the Cyber Crime Superintendent of Police (SP) office.
 
----
-
-## Features
-
-* AI-powered cyber complaint classification
-* ONNX Runtime inference for fast predictions
-* Simple web-based interface
-* Packaged executable support
-* Configurable application settings
-* Large AI model managed with Git LFS
+The system connects securely to the official email inbox using the Internet Message Access Protocol (IMAP), retrieves incoming complaint emails, and uses an AI-powered text classification model based on **MuRIL (Multilingual Representations for Indian Languages)** to categorize each email into predefined cybercrime complaint categories. This enables investigators to quickly identify the nature of complaints, prioritize cases, and streamline the complaint handling process.
 
 ---
 
-## Project Structure
+# 📖 Project Overview
+
+Cyber Crime Cells receive a large number of complaint emails every day. These emails may report a variety of cyber incidents, making manual sorting both time-consuming and error-prone.
+
+This project automates the initial complaint triage process by:
+
+1. Securely connecting to the official complaint mailbox using **IMAP**.
+2. Retrieving incoming complaint emails.
+3. Extracting the subject and email content.
+4. Preprocessing and tokenizing the text.
+5. Using a fine-tuned **MuRIL** model (deployed in **ONNX Runtime**) to classify each complaint.
+6. Displaying the predicted complaint category to help investigators efficiently organize and process incoming cases.
+
+The system is designed as a decision-support tool to reduce manual effort and improve the speed and consistency of complaint categorization.
+
+---
+
+# 🎯 Complaint Categories
+
+The AI model classifies complaint emails into categories such as:
+
+* 🚨 Threat
+* 💰 Scam / Online Fraud
+* 🎣 Phishing
+* 💳 Unauthorized Transaction
+* 🔒 Account Block
+* 🔓 Account Unblock Request
+* 📱 OTP Fraud
+* 👤 Identity Theft
+* 📞 SIM Related Fraud
+* 📧 Email Account Compromise
+* 📱 Social Media Account Compromise
+* 🏦 Banking Fraud
+* ❓ Other Cybercrime Complaints
+
+The category list can be extended as additional complaint types are identified.
+
+---
+
+# ⚙️ System Workflow
 
 ```text
-cyber_email_filter/
-├── app.py
-├── config.ini
-├── templates/
-├── onnx_tokenizer/
-├── cyber_triage_model.onnx
-├── cyber_triage_model.onnx.data
-├── test_model.py
-├── requirements.txt
-└── README.md
+Cyber Crime SP Mailbox
+          │
+          ▼
+Secure IMAP Connection
+          │
+          ▼
+Retrieve Incoming Emails
+          │
+          ▼
+Extract Subject & Email Body
+          │
+          ▼
+Text Preprocessing
+          │
+          ▼
+MuRIL Tokenizer
+          │
+          ▼
+Fine-Tuned MuRIL Model (ONNX Runtime)
+          │
+          ▼
+Complaint Category Prediction
+          │
+          ▼
+Display Categorized Emails
+          │
+          ▼
+Officer Review & Further Investigation
 ```
 
 ---
 
-## Prerequisites
+# ✨ Key Features
 
-* Python 3.10 or later
-* Git
-* Git LFS
-
-Install Git LFS once:
-
-```bash
-git lfs install
-```
-
----
-
-## Clone the Repository
-
-```bash
-git clone https://github.com/JOGENDRA210/cyber_email_filter.git
-cd cyber_email_filter
-```
-
-After cloning, download the LFS-managed model files:
-
-```bash
-git lfs pull
-```
+* Secure email retrieval using IMAP.
+* Automatic fetching of complaint emails from the official mailbox.
+* AI-powered multilingual complaint classification.
+* Fine-tuned MuRIL model optimized for cybercrime complaint categorization.
+* ONNX Runtime for efficient and fast inference.
+* Support for multilingual complaint emails, including Indian languages.
+* Automatic segregation of emails based on complaint category.
+* Lightweight web interface for reviewing classified emails.
+* Configurable application settings.
+* Large AI model managed using Git Large File Storage (Git LFS).
 
 ---
 
-## Create a Virtual Environment
+# 🧠 AI Model
 
-### Windows
+The classification engine is based on a fine-tuned **MuRIL (Multilingual Representations for Indian Languages)** transformer model.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
+To improve inference speed and deployment efficiency, the trained model has been exported to the **ONNX** format and executed using **ONNX Runtime**.
 
-### Linux/macOS
+This architecture provides:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+* Fast inference performance
+* Lower memory usage
+* Support for multilingual complaint text
+* Efficient deployment without requiring the original training framework
 
 ---
 
-## Install Dependencies
+# 🎯 Intended Use
 
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Run the Application
-
-```bash
-python app.py
-```
-
-The application will start locally. Open the URL shown in the terminal using your web browser.
-
----
-
-## Model Information
-
-This project uses an ONNX model for cyber complaint classification.
-
-The model file is stored using **Git Large File Storage (Git LFS)**. If the application reports that the model file is missing, run:
-
-```bash
-git lfs pull
-```
-
----
-
-## Build Executable (Optional)
-
-If using PyInstaller:
-
-```bash
-pyinstaller app.spec
-```
-
-The executable will be generated in the `dist/` directory.
-
----
-
-## Technologies Used
-
-* Python
-* Flask
-* ONNX Runtime
-* Git LFS
-* HTML
-* CSS
-
----
-
-## License
-
-Specify your preferred license before public release.
+This system is intended to assist Cyber Crime Cell personnel by automating the initial categorization of complaint emails. It serves as a decision-support tool that helps investigators organize incoming complaints more efficiently. The AI-generated category should be reviewed by authorized personnel before any investigative or administrative action is taken.
